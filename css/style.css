@@ -1567,76 +1567,177 @@ nav a:hover {
     gap: 8px;
 
 }
+}
 
 /* ==========================================================
    8. FOG
 ========================================================== */
 
+
+/* ----------------------------------------------------------
+   GENERAL — FOG PAGE
+---------------------------------------------------------- */
+
 .fog-page {
+
     min-height: 100vh;
+
     box-sizing: border-box;
-    padding: clamp(150px, 22vh, 230px) 40px 40px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 40px;
+
 }
+
 
 .fog-reading {
+
     margin: 0;
-    font-size: clamp(86px, 22vw, 320px);
+
+    font-size: 126px;
+
     font-weight: 600;
+
     letter-spacing: -.075em;
+
     line-height: .82;
+
     white-space: nowrap;
+
 }
+
 
 .fog-reading span {
+
     margin-left: .28em;
+
 }
+
 
 .fog-data {
+
     max-width: 1320px;
+
     margin: 24px 0 0;
-    font-size: clamp(17px, 2.1vw, 28px);
+
+    font-size: 17px;
+
     font-weight: 300;
+
     line-height: 1.35;
+
 }
-/* Highlight wind above 4 m/s */
-.wind-alert {
-    color: #d1007f;
-}    
+
+
 .fog-place,
 .fog-source {
+
     margin: 4px 0 0;
-    font-size: clamp(14px, 1.6vw, 22px);
+
+    font-size: 14px;
+
     font-weight: 300;
+
     line-height: 1.35;
+
     opacity: .45;
+
 }
+
 
 .fog-source {
+
     margin-top: 10px;
+
     font-size: 12px;
+
 }
+
 
 .fog-source a {
+
     color: inherit;
+
     text-decoration: none;
+
 }
+
 
 .fog-source a:hover {
+
     text-decoration: underline;
+
 }
+
+
+/* ----------------------------------------------------------
+   DIAGNOSTICS
+---------------------------------------------------------- */
+
+.fog-diagnostics {
+
+    max-width: 1320px;
+
+    margin: 24px 0 0;
+
+    font-size: 17px;
+
+    font-weight: 300;
+
+    line-height: 1.35;
+
+}
+
+
+/* WIND ALERT */
+
+.wind-alert {
+
+    color: #d1007f;
+
+}
+
+
+/* ----------------------------------------------------------
+   MOBILE — FOG
+---------------------------------------------------------- */
 
 @media (max-width: 600px) {
+
     .fog-page {
+
+        display: block;
+
         padding: 22vh 24px 32px;
+
     }
+
 
     .fog-reading {
+
         font-size: clamp(70px, 21vw, 126px);
+
     }
 
+
     .fog-data {
+
         margin-top: 20px;
+
     }
-    
-}
+
+
+    .fog-diagnostics {
+
+        margin-top: 20px;
+
+    }
+
 }
