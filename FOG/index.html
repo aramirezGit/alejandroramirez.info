@@ -63,7 +63,7 @@
                 hourCycle: "h23"
             }).format(new Date(timestamp * 1000));
         }
-// FOG MODEL C — FIELD OBSERVATION
+// FOG MODEL D — FOG POTENTIAL
 
 function interpolate(value, points) {
     if (!Number.isFinite(value)) return null;
@@ -107,61 +107,34 @@ const curves = {
         [100, 100]
     ],
 
-    visibility: [
-        [0, 100],
-        [200, 100],
-        [500, 90],
-        [1000, 75],
-        [2000, 55],
-        [5000, 25],
-        [10000, 0],
-        [20000, 0]
-    ],
-
     wind: [
-
-    [0, 100],
-    [0.5, 95],
-    [1, 85],
-    [1.5, 80],
-    [2, 70],
-    [2.5, 55],
-    [3, 40],
-    [3.5, 25],
-    [4, 10]
-    ],
-
-    cloud: [
         [0, 100],
-        [20, 90],
-        [40, 75],
-        [60, 55],
-        [80, 30],
-        [100, 10]
+        [0.5, 95],
+        [1, 85],
+        [1.5, 80],
+        [2, 70],
+        [2.5, 55],
+        [3, 40],
+        [3.5, 25],
+        [4, 10]
     ]
 };
 
 function calculateFogScore({
     dewSpread,
     humidity,
-    visibility,
-    wind,
-    cloud
+    wind
 }) {
     const components = {
         dew: interpolate(dewSpread, curves.dew),
         humidity: interpolate(humidity, curves.humidity),
-        visibility: interpolate(visibility, curves.visibility),
-        wind: interpolate(wind, curves.wind),
-        cloud: interpolate(cloud, curves.cloud)
+        wind: interpolate(wind, curves.wind)
     };
 
     const weights = {
-        dew: 30,
-        humidity: 20,
-        visibility: 25,
-        wind: 15,
-        cloud: 10
+        dew: 50,
+        humidity: 40,
+        wind: 10
     };
 
     let total = 0;
@@ -174,19 +147,27 @@ function calculateFogScore({
         availableWeight += weights[key];
     }
 
-    if (availableWeight === 0) {
-        return null;
-    }
+    if (availableWeight === 0) return null;
 
-    const score = Math.round(total / availableWeight);
+    const rawScore = Math.round(total / availableWeight);
+
+    const wildcard =
+        dewSpread < 1 && humidity > 90 ? 7 : 0;
+
+    const windBlocked = wind > 4;
+
+    const score = windBlocked
+        ? 0
+        : Math.min(100, rawScore + wildcard);
 
     return {
-    score: wind > 4 ? 0 : score,
-    rawScore: score,
-    components,
-    weights,
-    availableWeight,
-    windBlocked: wind > 4
+        score,
+        rawScore,
+        wildcard,
+        components,
+        weights,
+        availableWeight,
+        windBlocked
     };
 }
         function renderWeather(weather) {
@@ -205,29 +186,27 @@ function calculateFogScore({
             const rain = hours.rain[index];
             const visibility = hours.visibility[index];
             const dewSpread = temperature - dewPoint;
-            // FOG MODEL C — FIELD OBSERVATION
-            // Experimental scoring model. Calibration pending field observations.
-            //
-            // Weighted components:
-            // Dew-point spread: 30%
-            // Relative humidity: 20%
-            // Visibility: 25%
-            // Wind: 15%
-            // Cloud cover: 10%
-            //
-            // Rain is contextual only and does not reduce the score.
-            // Wind >= 3 m/s triggers the project-specific IMPOSSIBLE condition.
 
-            const cloud = hours.cloud_cover[index];
 
-            // Calculate individual atmospheric contributions
-            const fog = calculateFogScore({
-                dewSpread,
-                humidity,
-                visibility,
-                wind,
-                cloud
-            });
+           // FOG MODEL D — FOG POTENTIAL
+           //
+           // Weighted components:
+           // Dew-point spread: 50%
+           // Relative humidity: 40%
+           // Wind: 10%
+           //
+           // Wildcard bonus: +7
+           // Dew spread < 1°C AND RH > 90%
+           //
+           // Wind > 4 m/s overrides the score to zero.
+           // Visibility is displayed but excluded from scoring.
+           // Rain remains contextual only.
+
+           const fog = calculateFogScore({
+           dewSpread,
+           humidity,
+           wind
+});
 
             // Final FOG possibility score
             const fogPossibility = fog?.score ?? null;
@@ -237,31 +216,32 @@ function calculateFogScore({
                     ? "—"
                     : String(fogPossibility);
 
-            // FOG MODEL C — DIAGNOSTICS
+            // FOG MODEL D — DIAGNOSTICS
 
-const componentNames = {
-    dew: "DEW",
-    humidity: "RH",
-    visibility: "VIS",
-    wind: "WIND",
-    cloud: "CLOUD"
-};
+if (fog) {
+    const componentNames = {
+        dew: "DEW",
+        humidity: "RH",
+        wind: "WIND"
+    };
 
-// Display individual component scores
-const diagnosticText = Object.entries(fog.components)
-    .map(([key, value]) =>
-        `${componentNames[key]} ${value === null
-            ? "—"
-            : Math.round(value)}`
-    )
-    .join(" · ");
+    const diagnosticText = Object.entries(fog.components)
+        .map(([key, value]) =>
+            `${componentNames[key]} ${value === null
+                ? "—"
+                : Math.round(value)}`
+        )
+        .join(" · ");
 
-// Show percentage of model weight supported by available data
-const coverage = fog.availableWeight;
+    const coverage = fog.availableWeight;
 
-diagnosticsElement.textContent =
-    `${diagnosticText} · DATA ${coverage}%` +
-    (fog.windBlocked ? " · WIND BLOCKED" : "");
+    diagnosticsElement.textContent =
+        `${diagnosticText} · DATA ${coverage}%` +
+        ` · BONUS +${fog.wildcard}` +
+        (fog.windBlocked ? " · WIND BLOCKED" : "");
+} else {
+    diagnosticsElement.textContent = "Weather data incomplete";
+}
 
 
 
