@@ -349,7 +349,7 @@ nav a:hover {
 
 .A2 {
 
-    grid-column: 4 / 10;
+    grid-column: 4 / 11;
     grid-row: 1 / 11;
 
 }
@@ -357,7 +357,7 @@ nav a:hover {
 
 .A3 {
 
-    grid-column: 10 / 13;
+    grid-column: 11 / 13;
     grid-row: 1 / 11;
 
 }
