@@ -247,9 +247,6 @@ Density is also structural.
 
 A page may become dense when the accumulation of images, moving image, text, research or other material is part of the work.
 
-The goal is not to make every page equally clean.
-
-The goal is to create the appropriate rhythm between empty space and material.
 
 The interface should remain simple even when the work becomes dense.
 
@@ -363,5 +360,5 @@ We have a extra page as iage and video page. (Alredy Implemented)
 
 We have a extra page as text page and images. 
 
-### Project D mmmm
+### Project E Light The Way
 
