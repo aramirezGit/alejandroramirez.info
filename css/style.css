@@ -1295,7 +1295,7 @@ nav a:hover {
 
     width: min(100%, 1100px);
 
-    margin: 0 auto 90px;
+    margin: 0 auto 24px;
 
 }
 
@@ -1322,14 +1322,16 @@ nav a:hover {
 ---------------------------------------------------------- */
 
 .reel-information {
+
     display: flex;
     align-items: baseline;
     gap: 28px;
 
     width: min(100%, 1100px);
-    margin: -95px auto 36px;
+    margin: 0 auto;
 
     position: relative;
+
 }
 
 .reel-title {
@@ -1474,13 +1476,31 @@ nav a:hover {
    DESCRIPTION
 ---------------------------------------------------------- */
 
+/* ----------------------------------------------------------
+   DESCRIPTION
+---------------------------------------------------------- */
+
 .reel-description {
-    max-width: 720px;
-    margin-top: 24px;
+
+    width: min(100%, 1100px);
+    box-sizing: border-box;
+
+    margin: 12px auto 36px;
+
+}
+
+.reel-description p {
+
+    max-width: 100%;
+
+    margin: 0;
+
     font-size: 15px;
     font-weight: 300;
-    line-height: 1.45;
+    line-height: 1.55;
+
     opacity: .5;
+
 }
 
 
