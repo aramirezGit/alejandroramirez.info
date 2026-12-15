@@ -1833,3 +1833,90 @@ nav a:hover {
     }
 
 }
+
+/* ==========================================================
+   FEATURED PROJECT — TEMPORARY
+========================================================== */
+
+.featured-project {
+    position: absolute;
+    left: 42%;
+    top: 18%;
+    width: 400px;
+    max-width: 52%;
+}
+
+.featured-project a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.featured-project h2 {
+    margin: 0;
+    font-family: "Arial Narrow", "Helvetica Neue", sans-serif;
+    font-size: clamp(84px, 9.9vw, 152px);
+    font-weight: 700;
+    line-height: .9;
+    letter-spacing: -.045em;
+
+   background: linear-gradient(
+    110deg,
+    #292925 0%,
+    #292925 28%,
+    #b18a50 40%,
+    #e0bd78 50%,
+    #bd8050 60%,
+    #292925 74%,
+    #292925 100%
+    );
+
+    background-size: 250% 100%;
+    background-position: 100% 50%;
+
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    animation: featured-tornasol 60s linear infinite;
+}
+@keyframes featured-tornasol {
+
+    0% {
+        background-position: 100% 50%;
+    }
+
+    50% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 100% 50%;
+    }
+
+}
+
+.featured-description {
+    margin: 10px 0 24px;
+    font-family: "Arial Narrow", "Helvetica Neue", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    opacity: .8;
+}
+
+.featured-meta {
+    font-family: "Arial Narrow", "Helvetica Neue", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    opacity: .65;
+}
+
+.featured-meta p {
+    margin: 0;
+}
+
+@keyframes featured-opacity {
+    from { opacity: .65; }
+    to   { opacity: 1; }
+}
