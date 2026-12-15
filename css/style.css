@@ -1886,11 +1886,9 @@ nav a:hover {
     0% {
         background-position: 100% 50%;
     }
-
     50% {
         background-position: 0% 50%;
     }
-
     100% {
         background-position: 100% 50%;
     }
@@ -1901,17 +1899,17 @@ nav a:hover {
     margin: 10px 0 24px;
     font-family: "Arial Narrow", "Helvetica Neue", sans-serif;
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 300;
     line-height: 1.4;
-    opacity: .8;
+    opacity: .50;
 }
 
 .featured-meta {
     font-family: "Arial Narrow", "Helvetica Neue", sans-serif;
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 300;
     line-height: 1.4;
-    opacity: .65;
+    opacity: .45;
 }
 
 .featured-meta p {
