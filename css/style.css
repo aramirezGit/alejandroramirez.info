@@ -1899,7 +1899,7 @@ nav a:hover {
     margin: 10px 0 24px;
     font-family: "Arial Narrow", "Helvetica Neue", sans-serif;
     font-size: 16px;
-    font-weight: 300;
+    font-weight: 250;
     line-height: 1.4;
     opacity: .50;
 }
@@ -1907,7 +1907,7 @@ nav a:hover {
 .featured-meta {
     font-family: "Arial Narrow", "Helvetica Neue", sans-serif;
     font-size: 16px;
-    font-weight: 300;
+    font-weight: 250;
     line-height: 1.4;
     opacity: .45;
 }
@@ -1928,7 +1928,7 @@ nav a:hover {
 
     .featured-project {
         left: 42%;
-        top: 25%;
+        top: 30%;
         width: 55%;
         max-width: none;
     }
