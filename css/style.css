@@ -1859,16 +1859,18 @@ nav a:hover {
     line-height: .9;
     letter-spacing: -.045em;
 
-   background: linear-gradient(
+  background: linear-gradient(
     110deg,
     #292925 0%,
     #292925 28%,
-    #b18a50 40%,
-    #e0bd78 50%,
-    #bd8050 60%,
-    #292925 74%,
+    #77765d 38%,
+    #aaa17b 46%,
+    #d0c49a 52%,
+    #999078 60%,
+    #77765d 66%,
+    #292925 76%,
     #292925 100%
-    );
+);
 
     background-size: 250% 100%;
     background-position: 100% 50%;
