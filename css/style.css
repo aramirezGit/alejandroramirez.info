@@ -1863,12 +1863,12 @@ nav a:hover {
     110deg,
     #292925 0%,
     #292925 28%,
-    #77765d 38%,
-    #aaa17b 46%,
-    #d0c49a 52%,
-    #999078 60%,
-    #77765d 66%,
-    #292925 76%,
+    #4b4a3d 38%,
+    #77705a 46%,
+    #a09673 52%,
+    #77705a 60%,
+    #4b4a3d 68%,
+    #292925 78%,
     #292925 100%
 );
 
@@ -1921,4 +1921,34 @@ nav a:hover {
 @keyframes featured-opacity {
     from { opacity: .65; }
     to   { opacity: 1; }
+}
+/* ==========================================================
+   FEATURED PROJECT — MOBILE
+========================================================== */
+
+@media (max-width: 600px) {
+
+    .featured-project {
+        left: 42%;
+        top: 18%;
+        width: 55%;
+        max-width: none;
+    }
+
+    .featured-project h2 {
+        font-size: clamp(34px, 10vw, 42px);
+        line-height: .95;
+        letter-spacing: -.045em;
+    }
+
+    .featured-description {
+        margin: 8px 0 18px;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .featured-meta {
+        font-size: 12px;
+        line-height: 1.4;
+    }
 }
