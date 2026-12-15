@@ -199,10 +199,9 @@ body > main > nav a {
 
 }
 
-nav a.about-link {
-    display: block;
+body > main > nav a.about-link {
     margin-top: 1.5em;
-    opacity: 0.4;
+    opacity: .4;
 }
 
 
@@ -277,7 +276,7 @@ nav a:hover {
 .about-page .reel-description {
     width: min(100%, 1100px);
     margin: 12px 0 36px;
-    padding-left: 60px;
+    padding-left: 40px;
 }
 
 
