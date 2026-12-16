@@ -1879,7 +1879,7 @@ nav a:hover {
     -webkit-background-clip: text;
     background-clip: text;
 
-    animation: featured-tornasol 60s linear infinite;
+    animation: featured-tornasol 40s linear infinite;
 }
 @keyframes featured-tornasol {
 
